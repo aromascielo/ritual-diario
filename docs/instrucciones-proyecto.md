@@ -18,7 +18,7 @@ Reglas:
 - Los permisos se aplican en la base de datos (RLS y funciones), no solo ocultando botones.
 - Respetar la paleta de marca y el estilo de `CLAUDE.md` §12.
 - Todo gratis por ahora. Si algo requiere pagar, avisarle a Cami antes, con el costo y la alternativa gratis.
-- Equipo: Cami (admin), Laura (líder de Producción, Tienda online, Mayorista, Campañas y Logística; carga ventas; Android) y, desde ~enero 2027, Candela (CM, líder de Redes, Campañas y Publicidad; iPhone).
+- Equipo: Cami (admin; también a cargo de Redes, Campañas y Publicidad) y Laura (líder de Producción, Tienda online, Mayorista, Campañas y Logística; carga ventas; Android). Candela ya no forma parte del equipo (7 dic 2026).
 
 Contexto de la conversación:
 - Cuando la conversación se esté por quedar sin espacio (contexto), avisale a Cami con tiempo, antes de que se corte.

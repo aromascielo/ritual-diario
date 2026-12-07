@@ -2,7 +2,7 @@
 
 > Especificación viva del proyecto. Claude la lee siempre antes de trabajar en esta carpeta.
 > Si una decisión cambia, se actualiza **este archivo** en el mismo cambio que la implementa.
-> Versión: 2.7 · Última revisión: 7 dic 2026 (canal Feria; canal de venta obligatorio; app vieja de Netlify borrada)
+> Versión: 2.8 · Última revisión: 7 dic 2026 (Candela ya no forma parte del equipo; canal Feria; canal de venta obligatorio; app vieja de Netlify borrada)
 
 ---
 
@@ -29,9 +29,12 @@ incluido el **plan VEA** (visión, evaluación y agenda) a abril de 2027.
 
 | Persona | Rol global | Áreas | Notas |
 |---|---|---|---|
-| Camila (Cami) | **admin** — directora y creadora | Todas | Encargada también de Redes, Campañas y Publicidad junto con Candela |
+| Camila (Cami) | **admin** — directora y creadora | Todas | Encargada también de Redes y contenido orgánico, Campañas creativas y Publicidad paga |
 | Laura | integrante, **carga ventas** (encargada del showroom) | Producción, Tienda online, Mayorista / B2B, Campañas creativas, Logística y envíos — **líder** en todas ellas | Android |
-| Candela | integrante (CM) | Redes y contenido orgánico, Campañas creativas, Publicidad paga — **líder** en las tres | Se suma en ~2 meses (ene 2027). Usa **iPhone**: es la única con iPhone, así que el push en iPhone se prueba cuando se sume |
+
+**Candela** (iba a sumarse como CM en ene 2027) **ya no forma parte del equipo** (decisión de Cami, 7 dic 2026): no tenía cuenta
+ni invitación en la base, así que solo se sacó de la documentación. Nadie del equipo usa iPhone por ahora: el push en iPhone
+queda sin probar hasta que se sume alguien con iPhone (los pasos están en `README.md`).
 
 Los mails **no** se guardan en el repositorio: las personas se dan de alta desde la app (Configuración → Personas).
 
@@ -380,7 +383,7 @@ Paleta de marca (sin cambios respecto de la v1):
 ## 13. Preguntas abiertas
 
 Ninguna por ahora. Resueltas el 18 nov 2026: ventas una por una; Laura carga ventas (showroom);
-Candela será líder de sus tres áreas (Cami también las gestiona como admin); push en iPhone se prueba cuando se sume Candela.
+push en iPhone se prueba cuando se sume alguien con iPhone. (7 dic 2026: Candela ya no forma parte del equipo.)
 
 ### Funciones de la base (resumen para la app)
 - Tareas: `guardar_tarea`, `archivar_tarea`, `marcar_tarea(instancia, 'hecha'|'omitida'|'pendiente', motivo, cantidad)`.

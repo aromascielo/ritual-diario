@@ -9,9 +9,9 @@ Una fase por vez. Al terminar cada fase: probar, marcarla como hecha acá y anot
 | 2. App: lo diario | Login con código, Hoy, detalle de tarea (hecha / omitir con motivo / comentarios), agregar tarea con fecha | Cami en el celular (URL de prueba) | ✅ 23 nov 2026 |
 | 3. Gestión | Tareas (crear, editar, archivar; recurrentes para líderes), Áreas y Personas desde Configuración | Cami + Laura | ✅ Cerrada el 7 dic 2026 (en uso diario por Cami y Laura; Laura líder en sus 5 áreas) |
 | 4. Objetivos y VEA | Objetivos de todos los tipos, aportes, Plan VEA, carga de ventas | Cami + Laura (ventas) | ✅ Cerrada el 7 dic 2026 (en uso real; canal Feria agregado el 7 dic) |
-| 5. Seguimiento y avisos | Áreas y Equipo con % al día, push (previo, vencida, resumen, comentarios), campana de alertas | Cami (Android); iPhone con Candela | ✅ Cerrada el 7 dic 2026 por Cami: push probado en los Android de Cami y Laura, avisos automáticos y campana funcionando con datos reales. Queda como control (no bloquea): aviso de comentario entre las dos; push en iPhone con Candela (fase 7) |
+| 5. Seguimiento y avisos | Áreas y Equipo con % al día, push (previo, vencida, resumen, comentarios), campana de alertas | Cami y Laura (Android) | ✅ Cerrada el 7 dic 2026 por Cami: push probado en los Android de Cami y Laura, avisos automáticos y campana funcionando con datos reales. Queda como control (no bloquea): aviso de comentario entre las dos; push en iPhone cuando se sume alguien con iPhone |
 | 6. Publicación y cambio | Cloudflare con GitHub, limpiar datos de prueba, cargar equipo y tareas reales, pasar a Laura, apagar Netlify | Todo el equipo | ✅ Cerrada el 7 dic 2026: Laura usa solo la v2 desde el 27 nov y el sitio de Netlify `claufer` se borró (con OK de Cami) |
-| 7. Sumar a Candela | Alta como líder de Redes, Campañas y Publicidad, tareas, prueba en iPhone | Candela | ⬜ (ene 2027) |
+| ~~7. Sumar a Candela~~ | ~~Alta como líder de Redes, Campañas y Publicidad, tareas, prueba en iPhone~~ | — | ❌ Cancelada el 7 dic 2026: Candela ya no forma parte del equipo |
 
 ## Pendientes de Cami
 - [x] Crear el repositorio privado `ritual-diario` en GitHub.
@@ -104,4 +104,8 @@ Una fase por vez. Al terminar cada fase: probar, marcarla como hecha acá y anot
 - 7 dic 2026 — Fase 5 cerrada a pedido de Cami. La prueba de comentario entre dos personas queda como control para más adelante.
 - 7 dic 2026 — Fases 3 y 4 cerradas a pedido de Cami (las dos las usan a diario).
 - 7 dic 2026 — Fase 6 cerrada: Claude borró el sitio `claufer` de Netlify (Cami entró a su cuenta y confirmó borrarlo del todo).
-  `claufer.netlify.app` ahora da "Site not found". El Supabase viejo y la carpeta `claufer` no se tocaron. Próximo: fase 7 (Candela, ene 2027).
+  `claufer.netlify.app` ahora da "Site not found". El Supabase viejo y la carpeta `claufer` no se tocaron. Próximo: fase 7 (Candela, ene 2027) — cancelada más tarde ese día.
+- 7 dic 2026 — **Candela ya no forma parte del equipo** (aviso de Cami). No tenía cuenta, invitación ni tareas en la base, así
+  que no se tocó Supabase: se sacó de CLAUDE.md (v2.8), PLAN, README e instrucciones del Proyecto. Fase 7 cancelada.
+  Todas las fases planificadas están cerradas. Cuando se sume alguien nuevo: Configuración → Personas → invitar con rol y áreas;
+  si usa iPhone, ahí se prueba el push en iPhone.
