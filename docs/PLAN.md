@@ -27,7 +27,8 @@ Una fase por vez. Al terminar cada fase: probar, marcarla como hecha acá y anot
 - [x] Fase 3: invitar a Laura (entró el 27 nov, con "carga ventas").
 - [x] Fase 3: Laura pasada a **líder** en sus 5 áreas (lo hizo Claude en la base, a pedido de Cami, 7 dic).
 - [x] Fase 5: avisos activados en el Android de Cami; "Probar aviso" llegó (23 nov).
-- [ ] Fase 5: Laura activa los avisos en su Android (al 7 dic no tiene ninguno activado) y prueba de comentario entre las dos.
+- [x] Fase 5: Laura activó los avisos en su Android y le llegó "Probar aviso" (7 dic, 9:44).
+- [ ] Fase 5: prueba de comentario entre las dos (al 7 dic 9:52 todavía no hay comentarios nuevos en la base).
 - [x] Laura ya usa solo la app nueva (7 dic). Las tareas de Laura que marcó Cami fueron para mostrarle cómo funciona.
 - [x] Ventas del 15/11 repetidas: Cami confirmó que la correcta es la de Conocidos ($30.800, familiar); se borraron las 3
   de "Tienda online" (7 dic). Noviembre queda en $30.800, todo a conocidos.
@@ -47,7 +48,7 @@ Una fase por vez. Al terminar cada fase: probar, marcarla como hecha acá y anot
   Cargadas: 8 áreas y el Plan VEA con sus 4 metas.
 - Personas: Cami (admin, "carga ventas", líder en las 8 áreas desde el 23 nov) y Laura (integrante, "carga ventas",
   líder en Producción, Tienda online, Mayorista, Campañas creativas y Logística; alta el 27 nov).
-- Push: solo el Android de Cami tiene avisos activados (7 dic). Los avisos de Laura se procesan pero no tienen a qué celular llegar.
+- Push: avisos activados en los Android de Cami (23 nov) y de Laura (7 dic).
 - Pruebas: permisos 24/24, eliminar_tarea 8/8, invitar_con_areas 8/8, resumen_ventas con feria (coincide con el Plan VEA, 7 dic).
 - Cron activos: `generar-instancias` (00:05 hora Argentina) y `avisos` (cada hora en punto).
 - Edge Function `notificaciones` publicada (versión 1). Claves en Vault: `vapid_publica`, `vapid_privada`, `vapid_sujeto`,
