@@ -9,7 +9,7 @@ Una fase por vez. Al terminar cada fase: probar, marcarla como hecha acá y anot
 | 2. App: lo diario | Login con código, Hoy, detalle de tarea (hecha / omitir con motivo / comentarios), agregar tarea con fecha | Cami en el celular (URL de prueba) | ✅ 23 nov 2026 |
 | 3. Gestión | Tareas (crear, editar, archivar; recurrentes para líderes), Áreas y Personas desde Configuración | Cami + Laura | 🧪 Cami la probó el 23 nov. Laura entró el 27 nov y marcó tareas; quedó como **miembro** (no líder) en sus 5 áreas — ver pendientes |
 | 4. Objetivos y VEA | Objetivos de todos los tipos, aportes, Plan VEA, carga de ventas | Cami + Laura (ventas) | 🧪 En uso real: Cami cargó 7 ventas (nov y dic) y el Plan VEA calcula bien (revisado el 7 dic). Falta que Laura cargue una venta |
-| 5. Seguimiento y avisos | Áreas y Equipo con % al día, push (previo, vencida, resumen, comentarios), campana de alertas | Cami (Android); iPhone con Candela | 🧪 Funciona con datos reales desde el 27 nov (cron y cola OK, alertas llegan a la campana). Falta: Laura activa los avisos en su Android y prueba de comentario entre las dos |
+| 5. Seguimiento y avisos | Áreas y Equipo con % al día, push (previo, vencida, resumen, comentarios), campana de alertas | Cami (Android); iPhone con Candela | ✅ Cerrada el 7 dic 2026 por Cami: push probado en los Android de Cami y Laura, avisos automáticos y campana funcionando con datos reales. Queda como control (no bloquea): aviso de comentario entre las dos; push en iPhone con Candela (fase 7) |
 | 6. Publicación y cambio | Cloudflare con GitHub, limpiar datos de prueba, cargar equipo y tareas reales, pasar a Laura, apagar Netlify | Todo el equipo | 🟡 Cloudflare listo, datos de prueba limpiados, Laura dada de alta (27 nov), 19 tareas reales cargadas (7 semanales de Laura). Falta: elegir día del cambio y apagar Netlify (con OK de Cami) |
 | 7. Sumar a Candela | Alta como líder de Redes, Campañas y Publicidad, tareas, prueba en iPhone | Candela | ⬜ (ene 2027) |
 
@@ -28,7 +28,8 @@ Una fase por vez. Al terminar cada fase: probar, marcarla como hecha acá y anot
 - [x] Fase 3: Laura pasada a **líder** en sus 5 áreas (lo hizo Claude en la base, a pedido de Cami, 7 dic).
 - [x] Fase 5: avisos activados en el Android de Cami; "Probar aviso" llegó (23 nov).
 - [x] Fase 5: Laura activó los avisos en su Android y le llegó "Probar aviso" (7 dic, 9:44).
-- [ ] Fase 5: prueba de comentario entre las dos (al 7 dic 9:52 todavía no hay comentarios nuevos en la base).
+- [ ] Control pendiente (fase 5 ya cerrada): cuando Laura pueda, comentarse una tarea entre las dos y ver que llegue el aviso.
+  La lógica del aviso de comentario ya está cubierta por las pruebas automáticas (avisos.sql).
 - [x] Laura ya usa solo la app nueva (7 dic). Las tareas de Laura que marcó Cami fueron para mostrarle cómo funciona.
 - [x] Ventas del 15/11 repetidas: Cami confirmó que la correcta es la de Conocidos ($30.800, familiar); se borraron las 3
   de "Tienda online" (7 dic). Noviembre queda en $30.800, todo a conocidos.
@@ -100,3 +101,4 @@ Una fase por vez. Al terminar cada fase: probar, marcarla como hecha acá y anot
   Canal nuevo **Feria** (minorista): migración `canal_feria`, cuenta en lo minorista del Plan VEA. Pruebas 24/24 y resumen OK;
   advisors sin avisos nuevos.
 - 7 dic 2026 — Borradas las 3 ventas repetidas del 15/11 en "Tienda online" (a pedido de Cami); queda la de Conocidos.
+- 7 dic 2026 — Fase 5 cerrada a pedido de Cami. La prueba de comentario entre dos personas queda como control para más adelante.
