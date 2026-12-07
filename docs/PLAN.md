@@ -7,10 +7,10 @@ Una fase por vez. Al terminar cada fase: probar, marcarla como hecha acá y anot
 | 0. Base | Especificación v2, carpeta, proyecto Supabase `ritual-diario` (San Pablo), repositorio GitHub privado | Cami revisa la spec | ✅ (código subido a GitHub el 18 nov 2026) |
 | 1. Base de datos | Tablas v2, permisos (admin / líder / miembro), funciones de cálculo (cumplimiento al día, avance, VEA), generador de tareas, pruebas de permisos | Claude (pruebas automáticas) | ✅ 18 nov 2026 |
 | 2. App: lo diario | Login con código, Hoy, detalle de tarea (hecha / omitir con motivo / comentarios), agregar tarea con fecha | Cami en el celular (URL de prueba) | ✅ 23 nov 2026 |
-| 3. Gestión | Tareas (crear, editar, archivar; recurrentes para líderes), Áreas y Personas desde Configuración | Cami + Laura | 🧪 Cami la probó el 23 nov 2026 (todo OK tras el arreglo de los diálogos); falta Laura |
-| 4. Objetivos y VEA | Objetivos de todos los tipos, aportes, Plan VEA, carga de ventas | Cami + Laura (ventas) | 🧪 Hecha el 23 nov 2026; falta probarla |
-| 5. Seguimiento y avisos | Áreas y Equipo con % al día, push (previo, vencida, resumen, comentarios), campana de alertas | Cami (Android); iPhone con Candela | 🧪 Hecha el 23 nov 2026; push probado en el Android de Cami (23 nov). Falta: aviso de comentario entre dos personas (con Laura) y revisar Áreas/Equipo con datos reales |
-| 6. Publicación y cambio | Cloudflare con GitHub, limpiar datos de prueba, cargar equipo y tareas reales, pasar a Laura, apagar Netlify | Todo el equipo | 🟡 Empezada el 23 nov 2026: Cloudflare listo, datos de prueba limpiados. Falta: Laura entra el jueves 26, cargar tareas, elegir día del cambio, apagar Netlify (con OK de Cami) |
+| 3. Gestión | Tareas (crear, editar, archivar; recurrentes para líderes), Áreas y Personas desde Configuración | Cami + Laura | 🧪 Cami la probó el 23 nov. Laura entró el 27 nov y marcó tareas; quedó como **miembro** (no líder) en sus 5 áreas — ver pendientes |
+| 4. Objetivos y VEA | Objetivos de todos los tipos, aportes, Plan VEA, carga de ventas | Cami + Laura (ventas) | 🧪 En uso real: Cami cargó 7 ventas (nov y dic) y el Plan VEA calcula bien (revisado el 7 dic). Falta que Laura cargue una venta |
+| 5. Seguimiento y avisos | Áreas y Equipo con % al día, push (previo, vencida, resumen, comentarios), campana de alertas | Cami (Android); iPhone con Candela | 🧪 Funciona con datos reales desde el 27 nov (cron y cola OK, alertas llegan a la campana). Falta: Laura activa los avisos en su Android y prueba de comentario entre las dos |
+| 6. Publicación y cambio | Cloudflare con GitHub, limpiar datos de prueba, cargar equipo y tareas reales, pasar a Laura, apagar Netlify | Todo el equipo | 🟡 Cloudflare listo, datos de prueba limpiados, Laura dada de alta (27 nov), 19 tareas reales cargadas (7 semanales de Laura). Falta: elegir día del cambio y apagar Netlify (con OK de Cami) |
 | 7. Sumar a Candela | Alta como líder de Redes, Campañas y Publicidad, tareas, prueba en iPhone | Candela | ⬜ (ene 2027) |
 
 ## Pendientes de Cami
@@ -24,10 +24,12 @@ Una fase por vez. Al terminar cada fase: probar, marcarla como hecha acá y anot
 - [x] Fase 3: tareas que se repiten, editar (sin duplicar) y Configuración → Tareas: probado por Cami el 23 nov.
 - [x] Fase 3: Configuración → Áreas y Personas, probado después del arreglo (23 nov).
 - [ ] Fase 4: probar Objetivos (crear uno, cargar avance, marcar cumplido), Plan VEA y Ventas (cargar ventas reales de noviembre).
-- [ ] Fase 3: invitar a Laura desde Configuración → Personas (con sus 5 áreas como líder y "carga ventas") y pedirle que pruebe.
-  Laura sigue usando la app vieja hasta la fase 6.
+- [x] Fase 3: invitar a Laura (entró el 27 nov, con "carga ventas").
+- [ ] Fase 3: Laura figura como **miembro** en sus 5 áreas; la spec dice **líder**. Confirmar con Cami y cambiarlo en
+  Configuración → Personas → Laura → Áreas (tocar cada área hasta "Líder").
 - [x] Fase 5: avisos activados en el Android de Cami; "Probar aviso" llegó (23 nov).
-- [ ] Fase 5: mirar Áreas, Equipo y la campana. El jueves, con Laura: que active los avisos y que comente una tarea tuya.
+- [ ] Fase 5: Laura activa los avisos en su Android (al 7 dic no tiene ninguno activado) y prueba de comentario entre las dos.
+- [ ] Fase 6: ¿Laura sigue usando la app vieja? Elegir el día del cambio.
 - [x] Aprobar la migración `pg_net_en_extensions` (aprobada el 23 nov).
 
 ### Fase 6 — decisiones del 23 nov 2026
@@ -41,10 +43,10 @@ Una fase por vez. Al terminar cada fase: probar, marcarla como hecha acá y anot
 ## Estado de la base de datos (proyecto `ritual-diario`, `oehrvzijfktxcoyfommj`)
 - 11 migraciones aplicadas (`supabase/migrations/`, la última `pg_net_en_extensions`).
   Cargadas: 8 áreas y el Plan VEA con sus 4 metas.
-- Personas: Cami (admin, "carga ventas", líder en las 8 áreas desde el 23 nov).
-- 8 migraciones (las últimas: `20261123120000_eliminar_tarea.sql`, `20261123130000_areas_en_invitacion.sql`).
-  y `20261123140000_resumen_ventas.sql` (9 migraciones). Pruebas: permisos 24/24, eliminar_tarea 8/8,
-  invitar_con_areas 8/8, resumen_ventas (coincide con el Plan VEA).
+- Personas: Cami (admin, "carga ventas", líder en las 8 áreas desde el 23 nov) y Laura (integrante, "carga ventas",
+  miembro en Producción, Tienda online, Mayorista, Campañas creativas y Logística; alta el 27 nov).
+- Push: solo el Android de Cami tiene avisos activados (7 dic). Los avisos de Laura se procesan pero no tienen a qué celular llegar.
+- Pruebas: permisos 24/24, eliminar_tarea 8/8, invitar_con_areas 8/8, resumen_ventas (coincide con el Plan VEA).
 - Cron activos: `generar-instancias` (00:05 hora Argentina) y `avisos` (cada hora en punto).
 - Edge Function `notificaciones` publicada (versión 1). Claves en Vault: `vapid_publica`, `vapid_privada`, `vapid_sujeto`,
   `notif_url`, `notif_clave`. Probada de punta a punta: el aviso de prueba llegó al Android de Cami (23 nov).
@@ -85,3 +87,6 @@ Una fase por vez. Al terminar cada fase: probar, marcarla como hecha acá y anot
   de ventas se aclara que las ventas se cargan en la pantalla Ventas, con botón para ir.
 - 23 nov 2026 — Decisión de Cami: metas de un evento (ej. "Vender $90mil en la feria") se miden como "Número cargado a mano"
   (option B): se cargan los montos en el objetivo y, para que cuenten en el VEA, también en Ventas. No hay canal "Feria".
+- 7 dic 2026 — Revisión del uso real (solo lectura, sin cambios en la base): proyecto activo; Laura entró el 27 nov y
+  marcó 4 tareas (la última el 2 dic); 29 hechas, 4 omitidas, ninguna vencida pendiente; cumplimiento del equipo 100 %;
+  cron de avisos funcionando cada día. Encontrado: Laura es miembro (no líder) en sus áreas y no activó los avisos.
