@@ -29,8 +29,8 @@ Una fase por vez. Al terminar cada fase: probar, marcarla como hecha acá y anot
 - [x] Fase 5: avisos activados en el Android de Cami; "Probar aviso" llegó (23 nov).
 - [ ] Fase 5: Laura activa los avisos en su Android (al 7 dic no tiene ninguno activado) y prueba de comentario entre las dos.
 - [x] Laura ya usa solo la app nueva (7 dic). Las tareas de Laura que marcó Cami fueron para mostrarle cómo funciona.
-- [ ] Ventas del 15/11: hay 3 ventas en "Tienda online" (vela, perfumina, crema facial = $30.800) y una en "Conocidos" por
-  los mismos productos y el mismo total. Cami confirma cuál es la correcta (o si eran de feria) y se borra la repetida.
+- [x] Ventas del 15/11 repetidas: Cami confirmó que la correcta es la de Conocidos ($30.800, familiar); se borraron las 3
+  de "Tienda online" (7 dic). Noviembre queda en $30.800, todo a conocidos.
 - [ ] Fase 6: elegir el día del cambio (o darlo por hecho) y apagar Netlify con el OK de Cami.
 - [x] Aprobar la migración `pg_net_en_extensions` (aprobada el 23 nov).
 
@@ -98,3 +98,4 @@ Una fase por vez. Al terminar cada fase: probar, marcarla como hecha acá y anot
   Arreglo: el canal ya no viene elegido (hay que tocarlo), el elegido se ve relleno en oliva con ✓ y el aviso dice el canal.
   Canal nuevo **Feria** (minorista): migración `canal_feria`, cuenta en lo minorista del Plan VEA. Pruebas 24/24 y resumen OK;
   advisors sin avisos nuevos.
+- 7 dic 2026 — Borradas las 3 ventas repetidas del 15/11 en "Tienda online" (a pedido de Cami); queda la de Conocidos.
