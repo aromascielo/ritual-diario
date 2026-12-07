@@ -7,8 +7,8 @@ Una fase por vez. Al terminar cada fase: probar, marcarla como hecha acá y anot
 | 0. Base | Especificación v2, carpeta, proyecto Supabase `ritual-diario` (San Pablo), repositorio GitHub privado | Cami revisa la spec | ✅ (código subido a GitHub el 18 nov 2026) |
 | 1. Base de datos | Tablas v2, permisos (admin / líder / miembro), funciones de cálculo (cumplimiento al día, avance, VEA), generador de tareas, pruebas de permisos | Claude (pruebas automáticas) | ✅ 18 nov 2026 |
 | 2. App: lo diario | Login con código, Hoy, detalle de tarea (hecha / omitir con motivo / comentarios), agregar tarea con fecha | Cami en el celular (URL de prueba) | ✅ 23 nov 2026 |
-| 3. Gestión | Tareas (crear, editar, archivar; recurrentes para líderes), Áreas y Personas desde Configuración | Cami + Laura | 🧪 Cami la probó el 23 nov. Laura entró el 27 nov y marcó tareas; quedó como **miembro** (no líder) en sus 5 áreas — ver pendientes |
-| 4. Objetivos y VEA | Objetivos de todos los tipos, aportes, Plan VEA, carga de ventas | Cami + Laura (ventas) | 🧪 En uso real: Cami cargó 7 ventas (nov y dic) y el Plan VEA calcula bien (revisado el 7 dic). Falta que Laura cargue una venta |
+| 3. Gestión | Tareas (crear, editar, archivar; recurrentes para líderes), Áreas y Personas desde Configuración | Cami + Laura | ✅ Cerrada el 7 dic 2026 (en uso diario por Cami y Laura; Laura líder en sus 5 áreas) |
+| 4. Objetivos y VEA | Objetivos de todos los tipos, aportes, Plan VEA, carga de ventas | Cami + Laura (ventas) | ✅ Cerrada el 7 dic 2026 (en uso real; canal Feria agregado el 7 dic) |
 | 5. Seguimiento y avisos | Áreas y Equipo con % al día, push (previo, vencida, resumen, comentarios), campana de alertas | Cami (Android); iPhone con Candela | ✅ Cerrada el 7 dic 2026 por Cami: push probado en los Android de Cami y Laura, avisos automáticos y campana funcionando con datos reales. Queda como control (no bloquea): aviso de comentario entre las dos; push en iPhone con Candela (fase 7) |
 | 6. Publicación y cambio | Cloudflare con GitHub, limpiar datos de prueba, cargar equipo y tareas reales, pasar a Laura, apagar Netlify | Todo el equipo | 🟡 Cloudflare listo, datos de prueba limpiados, Laura dada de alta (27 nov), 19 tareas reales cargadas (7 semanales de Laura). Falta: elegir día del cambio y apagar Netlify (con OK de Cami) |
 | 7. Sumar a Candela | Alta como líder de Redes, Campañas y Publicidad, tareas, prueba en iPhone | Candela | ⬜ (ene 2027) |
@@ -23,7 +23,7 @@ Una fase por vez. Al terminar cada fase: probar, marcarla como hecha acá y anot
 - [x] Fase 2: probar en el celular (Cami entró con el código el 23 nov).
 - [x] Fase 3: tareas que se repiten, editar (sin duplicar) y Configuración → Tareas: probado por Cami el 23 nov.
 - [x] Fase 3: Configuración → Áreas y Personas, probado después del arreglo (23 nov).
-- [ ] Fase 4: probar Objetivos (crear uno, cargar avance, marcar cumplido), Plan VEA y Ventas (cargar ventas reales de noviembre).
+- [x] Fase 4: Objetivos, Plan VEA y Ventas en uso real (cerrada el 7 dic).
 - [x] Fase 3: invitar a Laura (entró el 27 nov, con "carga ventas").
 - [x] Fase 3: Laura pasada a **líder** en sus 5 áreas (lo hizo Claude en la base, a pedido de Cami, 7 dic).
 - [x] Fase 5: avisos activados en el Android de Cami; "Probar aviso" llegó (23 nov).
@@ -102,3 +102,4 @@ Una fase por vez. Al terminar cada fase: probar, marcarla como hecha acá y anot
   advisors sin avisos nuevos.
 - 7 dic 2026 — Borradas las 3 ventas repetidas del 15/11 en "Tienda online" (a pedido de Cami); queda la de Conocidos.
 - 7 dic 2026 — Fase 5 cerrada a pedido de Cami. La prueba de comentario entre dos personas queda como control para más adelante.
+- 7 dic 2026 — Fases 3 y 4 cerradas a pedido de Cami (las dos las usan a diario).
