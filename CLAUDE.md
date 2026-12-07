@@ -2,7 +2,7 @@
 
 > Especificación viva del proyecto. Claude la lee siempre antes de trabajar en esta carpeta.
 > Si una decisión cambia, se actualiza **este archivo** en el mismo cambio que la implementa.
-> Versión: 2.6 · Última revisión: 7 dic 2026 (canal de ventas Feria; el canal de una venta se elige siempre)
+> Versión: 2.7 · Última revisión: 7 dic 2026 (canal Feria; canal de venta obligatorio; app vieja de Netlify borrada)
 
 ---
 
@@ -19,7 +19,8 @@ incluido el **plan VEA** (visión, evaluación y agenda) a abril de 2027.
 
 ### Esta carpeta vs. la app vieja
 - La app vieja (`C:\Users\camil\claufer`, publicada en `claufer.netlify.app`, Supabase `aromascielo's app`)
-  **no se toca**. Laura usa la v2 desde el 27 nov 2026; la vieja queda sin uso hasta apagarla (fase 6, con OK de Cami).
+  **no se toca**. Laura usa la v2 desde el 27 nov 2026. El sitio de Netlify (`claufer.netlify.app`) se **borró** el 7 dic 2026
+  con OK de Cami; el proyecto Supabase viejo y la carpeta `claufer` siguen como estaban (solo lectura, sin uso).
 - Todo el trabajo nuevo ocurre en esta carpeta y en el proyecto Supabase `ritual-diario`.
 
 ---
@@ -274,7 +275,7 @@ permite probar, evitar que un cambio rompa otra pantalla y mantener la app a med
 ### Entornos
 | Entorno | Supabase | Web |
 |---|---|---|
-| v1 (actual, no tocar) | `aromascielo's app` (`ihprsixwwvlxmxszknti`, EE. UU.) | `claufer.netlify.app` |
+| v1 (sin uso, no tocar) | `aromascielo's app` (`ihprsixwwvlxmxszknti`, EE. UU.) | ~~`claufer.netlify.app`~~ borrado el 7 dic 2026 |
 | v2 (este proyecto) | `ritual-diario` (`oehrvzijfktxcoyfommj`, San Pablo) | Cloudflare Worker `ritual-diario` → **https://ritual-diario.aromascielo.workers.dev** |
 
 La URL y la clave *publishable* de Supabase están en `web/src/lib/config.ts` (son públicas por diseño; se pueden

@@ -10,7 +10,7 @@ Una fase por vez. Al terminar cada fase: probar, marcarla como hecha acá y anot
 | 3. Gestión | Tareas (crear, editar, archivar; recurrentes para líderes), Áreas y Personas desde Configuración | Cami + Laura | ✅ Cerrada el 7 dic 2026 (en uso diario por Cami y Laura; Laura líder en sus 5 áreas) |
 | 4. Objetivos y VEA | Objetivos de todos los tipos, aportes, Plan VEA, carga de ventas | Cami + Laura (ventas) | ✅ Cerrada el 7 dic 2026 (en uso real; canal Feria agregado el 7 dic) |
 | 5. Seguimiento y avisos | Áreas y Equipo con % al día, push (previo, vencida, resumen, comentarios), campana de alertas | Cami (Android); iPhone con Candela | ✅ Cerrada el 7 dic 2026 por Cami: push probado en los Android de Cami y Laura, avisos automáticos y campana funcionando con datos reales. Queda como control (no bloquea): aviso de comentario entre las dos; push en iPhone con Candela (fase 7) |
-| 6. Publicación y cambio | Cloudflare con GitHub, limpiar datos de prueba, cargar equipo y tareas reales, pasar a Laura, apagar Netlify | Todo el equipo | 🟡 Cloudflare listo, datos de prueba limpiados, Laura dada de alta (27 nov), 19 tareas reales cargadas (7 semanales de Laura). Falta: elegir día del cambio y apagar Netlify (con OK de Cami) |
+| 6. Publicación y cambio | Cloudflare con GitHub, limpiar datos de prueba, cargar equipo y tareas reales, pasar a Laura, apagar Netlify | Todo el equipo | ✅ Cerrada el 7 dic 2026: Laura usa solo la v2 desde el 27 nov y el sitio de Netlify `claufer` se borró (con OK de Cami) |
 | 7. Sumar a Candela | Alta como líder de Redes, Campañas y Publicidad, tareas, prueba en iPhone | Candela | ⬜ (ene 2027) |
 
 ## Pendientes de Cami
@@ -33,7 +33,7 @@ Una fase por vez. Al terminar cada fase: probar, marcarla como hecha acá y anot
 - [x] Laura ya usa solo la app nueva (7 dic). Las tareas de Laura que marcó Cami fueron para mostrarle cómo funciona.
 - [x] Ventas del 15/11 repetidas: Cami confirmó que la correcta es la de Conocidos ($30.800, familiar); se borraron las 3
   de "Tienda online" (7 dic). Noviembre queda en $30.800, todo a conocidos.
-- [ ] Fase 6: elegir el día del cambio (o darlo por hecho) y apagar Netlify con el OK de Cami.
+- [x] Fase 6: cambio hecho (Laura en la v2 desde el 27 nov); sitio de Netlify `claufer` borrado el 7 dic con OK de Cami.
 - [x] Aprobar la migración `pg_net_en_extensions` (aprobada el 23 nov).
 
 ### Fase 6 — decisiones del 23 nov 2026
@@ -103,3 +103,5 @@ Una fase por vez. Al terminar cada fase: probar, marcarla como hecha acá y anot
 - 7 dic 2026 — Borradas las 3 ventas repetidas del 15/11 en "Tienda online" (a pedido de Cami); queda la de Conocidos.
 - 7 dic 2026 — Fase 5 cerrada a pedido de Cami. La prueba de comentario entre dos personas queda como control para más adelante.
 - 7 dic 2026 — Fases 3 y 4 cerradas a pedido de Cami (las dos las usan a diario).
+- 7 dic 2026 — Fase 6 cerrada: Claude borró el sitio `claufer` de Netlify (Cami entró a su cuenta y confirmó borrarlo del todo).
+  `claufer.netlify.app` ahora da "Site not found". El Supabase viejo y la carpeta `claufer` no se tocaron. Próximo: fase 7 (Candela, ene 2027).
