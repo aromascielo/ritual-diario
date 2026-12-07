@@ -116,7 +116,7 @@ export interface Invitacion {
 }
 
 export type TipoMedicion = 'tareas' | 'numerico' | 'ventas' | 'proporcion_ventas' | 'clientes_mayoristas' | 'cumplimiento'
-export type Canal = 'conocidos' | 'tienda_online' | 'mayorista'
+export type Canal = 'conocidos' | 'tienda_online' | 'feria' | 'mayorista'
 
 export interface Objetivo {
   id: string
@@ -172,6 +172,7 @@ export interface ResumenVentas {
   total: number
   conocidos: number
   tienda_online: number
+  feria: number
   mayorista: number
   cantidad: number
   proporcion_tienda: number | null

@@ -207,7 +207,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
   background: transparent;
   cursor: pointer;
 }
-.chip.elegido { background: var(--tarjeta); border-color: var(--oliva); border-width: 2px; font-weight: 600; box-shadow: var(--sombra); }
+.chip.elegido { background: var(--oliva); border-color: var(--oliva); color: #fff; font-weight: 700; box-shadow: var(--sombra); }
 .chip-area {
   display: inline-flex; align-items: center; gap: 4px;
   padding: 4px 10px;

@@ -2,7 +2,7 @@
 
 > Especificación viva del proyecto. Claude la lee siempre antes de trabajar en esta carpeta.
 > Si una decisión cambia, se actualiza **este archivo** en el mismo cambio que la implementa.
-> Versión: 2.5 · Última revisión: 23 nov 2026 (fase 5: Áreas, Equipo, campana y push)
+> Versión: 2.6 · Última revisión: 7 dic 2026 (canal de ventas Feria; el canal de una venta se elige siempre)
 
 ---
 
@@ -19,7 +19,7 @@ incluido el **plan VEA** (visión, evaluación y agenda) a abril de 2027.
 
 ### Esta carpeta vs. la app vieja
 - La app vieja (`C:\Users\camil\claufer`, publicada en `claufer.netlify.app`, Supabase `aromascielo's app`)
-  **no se toca**. Laura la sigue usando hasta el cambio (fase 6).
+  **no se toca**. Laura usa la v2 desde el 27 nov 2026; la vieja queda sin uso hasta apagarla (fase 6, con OK de Cami).
 - Todo el trabajo nuevo ocurre en esta carpeta y en el proyecto Supabase `ritual-diario`.
 
 ---
@@ -124,7 +124,7 @@ Visión a **30 de abril de 2027** (período 1 nov 2026 – 30 abr 2027):
 | Meta | Cómo se mide | Valor |
 |---|---|---|
 | Duplicar ingresos | `ventas` del mes vs. base | Base: **octubre 2026 = $400.000** → meta **$800.000/mes** |
-| Ventas minoristas: 1/3 a conocidos, 2/3 a desconocidos por la tienda online | `proporcion_ventas`, por **monto** | Tienda online ≥ 66 % del monto minorista |
+| Ventas minoristas: 1/3 a conocidos, 2/3 a desconocidos por la tienda online | `proporcion_ventas`, por **monto** | Tienda online ≥ 66 % del monto minorista (conocidos + tienda online + feria) |
 | Al menos 2 clientes mayoristas | `clientes_mayoristas` | ≥ 2 |
 | 80 % de tareas del equipo cumplidas | `cumplimiento` | ≥ 80 % |
 
@@ -132,9 +132,13 @@ Visión a **30 de abril de 2027** (período 1 nov 2026 – 30 abr 2027):
 - Pantalla "Plan VEA": tarjetas con cada meta, el valor del mes actual y la evolución mes a mes desde la base.
 
 ### Ventas (para el VEA)
-Tabla `ventas`: fecha, monto ($), canal (`conocidos` | `tienda_online` | `mayorista`), cliente (texto, obligatorio si es mayorista), nota.
+Tabla `ventas`: fecha, monto ($), canal (`conocidos` | `tienda_online` | `feria` | `mayorista`), cliente (texto, obligatorio si es mayorista), nota.
 Se cargan **una por una**. "Duplicar ingresos" suma todos los canales; la proporción 1/3–2/3 usa solo los minoristas
-(conocidos + tienda online); los clientes mayoristas se cuentan por nombre sin distinguir mayúsculas ni espacios.
+(conocidos + tienda online + **feria**); los clientes mayoristas se cuentan por nombre sin distinguir mayúsculas ni espacios.
+- **Feria** (decisión de Cami, 7 dic 2026): canal propio, minorista. Reemplaza la decisión del 23 nov: las ventas de una
+  feria se cargan en Ventas con canal Feria, y una meta de feria puede medirse como "ventas" del canal Feria entre dos fechas.
+- Al cargar una venta el canal **no viene elegido**: hay que tocarlo siempre (antes venía marcado "Tienda online" y se
+  guardaban ventas en ese canal sin querer). El aviso al guardar dice en qué canal quedó.
 Cargan ventas la admin y las personas con el permiso "carga ventas" (se activa en Configuración → Personas).
 
 ---
@@ -171,6 +175,7 @@ Rutas con hash (`#/hoy`, `#/tarea/<id>`, `#/area/<id>`, `#/objetivo/<id>`, `#/ve
 4. **Plan VEA** (`#/vea`): cada meta con el valor del mes y la evolución desde la base. **Ventas** (`#/ventas`): mes a mes,
    totales por canal, % tienda online y clientes mayoristas (de `resumen_ventas`), cargar / editar / borrar una por una.
    Un cliente mayorista escrito con otras mayúsculas se guarda con el nombre que ya estaba cargado.
+   Tocar una venta de la lista la abre para **editarla** (no crea una nueva); para una venta nueva, "Cargar venta".
    Al crear o editar una tarea se puede elegir el objetivo al que suma (tareas o numérico) y su peso (normal, doble, triple).
 5. **Áreas**: grilla con % al día de la semana (oliva desde 80 %, naranja debajo de 70 %), personas y vencidas;
    detalle `#/area/<id>` con pestañas Hoy / Semana / Mes, filtros por estado y por persona, y quiénes están (líder primero).
@@ -336,7 +341,7 @@ task_instances      id, template_id, responsable_id, titulo, fecha (date), fecha
 task_instance_areas instance_id, area_id
 task_comments       id, instance_id, profile_id, texto, created_at
 
-ventas              id, fecha, monto, canal ('conocidos'|'tienda_online'|'mayorista'), cliente?, nota, cargado_por, created_at
+ventas              id, fecha, monto, canal ('conocidos'|'tienda_online'|'feria'|'mayorista'), cliente?, nota, cargado_por, created_at
 
 push_subscriptions  id, profile_id, endpoint, p256dh, auth, user_agent, created_at
 app_notifications   id, destinatario_id, tipo, titulo, cuerpo, instance_id?, objective_id?, area_id?, leida, created_at
@@ -362,6 +367,7 @@ Paleta de marca (sin cambios respecto de la v1):
 | `--naranja` | `#F17300` | Alertas: vencidas, badge, por vencer |
 | `--azul` | `#1098F7` | Información: ritmo esperado, links, filtros |
 
+- Botones de elección (chips): el elegido va relleno en oliva con texto blanco, para que se note cuál está marcado.
 - Contraste: texto `--topo` sobre crema/blanco cálido; texto blanco solo sobre oliva (o grande/negrita sobre naranja y azul);
   nunca texto chico naranja o azul sobre crema.
 - Modo oscuro: fondo `#2A2527`, tarjetas `#3A3336`, texto `#E3E4DB`; acentos iguales. Claro / oscuro / automático.

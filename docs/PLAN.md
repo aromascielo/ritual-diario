@@ -25,11 +25,13 @@ Una fase por vez. Al terminar cada fase: probar, marcarla como hecha acá y anot
 - [x] Fase 3: Configuración → Áreas y Personas, probado después del arreglo (23 nov).
 - [ ] Fase 4: probar Objetivos (crear uno, cargar avance, marcar cumplido), Plan VEA y Ventas (cargar ventas reales de noviembre).
 - [x] Fase 3: invitar a Laura (entró el 27 nov, con "carga ventas").
-- [ ] Fase 3: Laura figura como **miembro** en sus 5 áreas; la spec dice **líder**. Confirmar con Cami y cambiarlo en
-  Configuración → Personas → Laura → Áreas (tocar cada área hasta "Líder").
+- [x] Fase 3: Laura pasada a **líder** en sus 5 áreas (lo hizo Claude en la base, a pedido de Cami, 7 dic).
 - [x] Fase 5: avisos activados en el Android de Cami; "Probar aviso" llegó (23 nov).
 - [ ] Fase 5: Laura activa los avisos en su Android (al 7 dic no tiene ninguno activado) y prueba de comentario entre las dos.
-- [ ] Fase 6: ¿Laura sigue usando la app vieja? Elegir el día del cambio.
+- [x] Laura ya usa solo la app nueva (7 dic). Las tareas de Laura que marcó Cami fueron para mostrarle cómo funciona.
+- [ ] Ventas del 15/11: hay 3 ventas en "Tienda online" (vela, perfumina, crema facial = $30.800) y una en "Conocidos" por
+  los mismos productos y el mismo total. Cami confirma cuál es la correcta (o si eran de feria) y se borra la repetida.
+- [ ] Fase 6: elegir el día del cambio (o darlo por hecho) y apagar Netlify con el OK de Cami.
 - [x] Aprobar la migración `pg_net_en_extensions` (aprobada el 23 nov).
 
 ### Fase 6 — decisiones del 23 nov 2026
@@ -41,12 +43,12 @@ Una fase por vez. Al terminar cada fase: probar, marcarla como hecha acá y anot
 - Apagar Netlify o poner un aviso en la app vieja: solo con el OK explícito de Cami, cuando Laura ya use la nueva.
 
 ## Estado de la base de datos (proyecto `ritual-diario`, `oehrvzijfktxcoyfommj`)
-- 11 migraciones aplicadas (`supabase/migrations/`, la última `pg_net_en_extensions`).
+- 12 migraciones aplicadas (`supabase/migrations/`, la última `canal_feria`, 7 dic).
   Cargadas: 8 áreas y el Plan VEA con sus 4 metas.
 - Personas: Cami (admin, "carga ventas", líder en las 8 áreas desde el 23 nov) y Laura (integrante, "carga ventas",
-  miembro en Producción, Tienda online, Mayorista, Campañas creativas y Logística; alta el 27 nov).
+  líder en Producción, Tienda online, Mayorista, Campañas creativas y Logística; alta el 27 nov).
 - Push: solo el Android de Cami tiene avisos activados (7 dic). Los avisos de Laura se procesan pero no tienen a qué celular llegar.
-- Pruebas: permisos 24/24, eliminar_tarea 8/8, invitar_con_areas 8/8, resumen_ventas (coincide con el Plan VEA).
+- Pruebas: permisos 24/24, eliminar_tarea 8/8, invitar_con_areas 8/8, resumen_ventas con feria (coincide con el Plan VEA, 7 dic).
 - Cron activos: `generar-instancias` (00:05 hora Argentina) y `avisos` (cada hora en punto).
 - Edge Function `notificaciones` publicada (versión 1). Claves en Vault: `vapid_publica`, `vapid_privada`, `vapid_sujeto`,
   `notif_url`, `notif_clave`. Probada de punta a punta: el aviso de prueba llegó al Android de Cami (23 nov).
@@ -90,3 +92,9 @@ Una fase por vez. Al terminar cada fase: probar, marcarla como hecha acá y anot
 - 7 dic 2026 — Revisión del uso real (solo lectura, sin cambios en la base): proyecto activo; Laura entró el 27 nov y
   marcó 4 tareas (la última el 2 dic); 29 hechas, 4 omitidas, ninguna vencida pendiente; cumplimiento del equipo 100 %;
   cron de avisos funcionando cada día. Encontrado: Laura es miembro (no líder) en sus áreas y no activó los avisos.
+- 7 dic 2026 — Laura pasada a líder en sus 5 áreas. Ventas: Cami contó que "se recategorizaban" ventas anteriores. Los
+  registros de Supabase muestran que la app no cambió nada sola: las 3 ventas del 15/11 se editaron una por una (abrir →
+  Guardar). Causa probable: el formulario traía "Tienda online" marcado de entrada y el botón elegido casi no se notaba.
+  Arreglo: el canal ya no viene elegido (hay que tocarlo), el elegido se ve relleno en oliva con ✓ y el aviso dice el canal.
+  Canal nuevo **Feria** (minorista): migración `canal_feria`, cuenta en lo minorista del Plan VEA. Pruebas 24/24 y resumen OK;
+  advisors sin avisos nuevos.

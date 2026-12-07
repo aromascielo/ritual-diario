@@ -39,7 +39,7 @@ export const AYUDA_MEDICION: Record<TipoMedicion, string> = {
   tareas: 'Se mide con las tareas vinculadas: cuánto se hizo de lo que tocaba (según el peso de cada tarea).',
   numerico: 'Se suma lo que se carga: al tildar una tarea vinculada (te pregunta "¿cuántos?") o a mano desde el objetivo.',
   ventas: 'Suma sola las ventas cargadas en la pantalla Ventas (todas o de un canal).',
-  proporcion_ventas: 'Qué parte del monto minorista (conocidos + tienda online) vino por el canal elegido.',
+  proporcion_ventas: 'Qué parte del monto minorista (conocidos + tienda online + feria) vino por el canal elegido.',
   clientes_mayoristas: 'Cuenta los clientes mayoristas distintos que compraron en el período.',
   cumplimiento: 'El % al día de las tareas del área (o de todo el equipo si el objetivo es general).',
 }
@@ -47,10 +47,11 @@ export const AYUDA_MEDICION: Record<TipoMedicion, string> = {
 export const NOMBRES_CANAL: Record<Canal, string> = {
   conocidos: 'Conocidos',
   tienda_online: 'Tienda online',
+  feria: 'Feria',
   mayorista: 'Mayorista',
 }
 
-export const EMOJI_CANAL: Record<Canal, string> = { conocidos: '🤝', tienda_online: '🛍️', mayorista: '📦' }
+export const EMOJI_CANAL: Record<Canal, string> = { conocidos: '🤝', tienda_online: '🛍️', feria: '🎪', mayorista: '📦' }
 
 /** Valor de un objetivo con su unidad: "$310.000", "52,5 %", "3 clientes". */
 export function formatoValor(o: Pick<Objetivo, 'tipo_medicion' | 'unidad'>, v: number | null | undefined): string {

@@ -344,7 +344,7 @@ export async function traerVentas(desde: string, hasta: string): Promise<Venta[]
 
 export async function resumenVentas(desde: string, hasta: string): Promise<ResumenVentas> {
   const filas = ok(await supabase.rpc('resumen_ventas', { p_desde: desde, p_hasta: hasta })) as ResumenVentas[] | null
-  return filas?.[0] ?? { total: 0, conocidos: 0, tienda_online: 0, mayorista: 0, cantidad: 0, proporcion_tienda: null, clientes_mayoristas: 0 }
+  return filas?.[0] ?? { total: 0, conocidos: 0, tienda_online: 0, feria: 0, mayorista: 0, cantidad: 0, proporcion_tienda: null, clientes_mayoristas: 0 }
 }
 
 /** Nombres de clientes mayoristas ya cargados (para sugerir y no escribirlos distinto). */

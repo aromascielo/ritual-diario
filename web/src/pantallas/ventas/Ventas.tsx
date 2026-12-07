@@ -18,7 +18,12 @@ function moverMes(mes: string, n: number): string {
   return new Date(Date.UTC(a, m - 1 + n, 1)).toISOString().slice(0, 10)
 }
 
-const VACIA: DatosVenta = { fecha: hoyISO(), monto: 0, canal: 'tienda_online', cliente: '', nota: '' }
+const CANALES: Canal[] = ['conocidos', 'tienda_online', 'feria', 'mayorista']
+
+/** En el formulario el canal empieza vacío: hay que elegirlo siempre (antes venía marcado "Tienda online"
+ *  y se guardaban ventas en ese canal sin querer). */
+type FormVenta = Omit<DatosVenta, 'canal'> & { canal: Canal | null }
+const VACIA: FormVenta = { fecha: hoyISO(), monto: 0, canal: null, cliente: '', nota: '' }
 
 /** Ventas del mes: totales (calculados en la base) y listado; carga una por una (CLAUDE.md §4). */
 export function Ventas() {
@@ -30,7 +35,7 @@ export function Ventas() {
   const [resumen, setResumen] = useState<ResumenVentas | null>(null)
   const [clientes, setClientes] = useState<string[]>([])
   const [error, setError] = useState<string | null>(null)
-  const [editando, setEditando] = useState<{ id: string | null; d: DatosVenta; monto: string } | null>(null)
+  const [editando, setEditando] = useState<{ id: string | null; d: FormVenta; monto: string } | null>(null)
   const [guardando, setGuardando] = useState(false)
   const [errorForm, setErrorForm] = useState<string | null>(null)
   const [paraBorrar, setParaBorrar] = useState<Venta | null>(null)
@@ -60,6 +65,8 @@ export function Ventas() {
     if (!editando || !yo) return
     const monto = Number(editando.monto.replace(/\./g, '').replace(',', '.'))
     if (!(monto > 0)) return setErrorForm('Escribí el monto en pesos.')
+    const canal = editando.d.canal
+    if (!canal) return setErrorForm('Elegí por dónde fue la venta.')
     if (editando.d.canal === 'mayorista' && !editando.d.cliente.trim()) return setErrorForm('Para una venta mayorista escribí el cliente.')
     if (!editando.d.fecha) return setErrorForm('Elegí la fecha.')
     setGuardando(true)
@@ -67,9 +74,11 @@ export function Ventas() {
     try {
       // Mismo cliente escrito distinto ("hotel paihuen" / "Hotel Paihuen"): se guarda como ya estaba cargado.
       const igual = clientes.find((c) => c.toLowerCase() === editando.d.cliente.trim().toLowerCase())
-      const cliente = editando.d.canal === 'mayorista' ? (igual ?? editando.d.cliente.trim()) : ''
-      await guardarVenta(editando.id, { ...editando.d, cliente, monto }, yo.id)
-      avisar(editando.id ? 'Venta guardada' : `Venta de ${pesos.format(monto)} cargada 🌿`)
+      const cliente = canal === 'mayorista' ? (igual ?? editando.d.cliente.trim()) : ''
+      await guardarVenta(editando.id, { ...editando.d, canal, cliente, monto }, yo.id)
+      avisar(editando.id
+        ? `Venta guardada en ${NOMBRES_CANAL[canal]}`
+        : `Venta de ${pesos.format(monto)} cargada en ${NOMBRES_CANAL[canal]} 🌿`)
       const mesVenta = editando.d.fecha.slice(0, 8) + '01'
       setEditando(null)
       if (mesVenta !== mes) setMes(mesVenta); else await cargar()
@@ -84,7 +93,7 @@ export function Ventas() {
   }
 
   const e = editando
-  const cambiar = <K extends keyof DatosVenta>(k: K, val: DatosVenta[K]) => setEditando((x) => (x ? { ...x, d: { ...x.d, [k]: val } } : x))
+  const cambiar = <K extends keyof FormVenta>(k: K, val: FormVenta[K]) => setEditando((x) => (x ? { ...x, d: { ...x.d, [k]: val } } : x))
 
   return (
     <>
@@ -104,7 +113,7 @@ export function Ventas() {
               <span className="ayuda">{resumen.cantidad === 1 ? '1 venta' : `${resumen.cantidad} ventas`} en el mes</span>
             </div>
             <ul className="canales">
-              {(['conocidos', 'tienda_online', 'mayorista'] as Canal[]).map((c) => (
+              {CANALES.map((c) => (
                 <li key={c}><span>{EMOJI_CANAL[c]} {NOMBRES_CANAL[c]}</span><strong>{pesos.format(resumen[c])}</strong></li>
               ))}
             </ul>
@@ -157,13 +166,13 @@ export function Ventas() {
             <fieldset className="campo">
               <legend>¿Por dónde?</legend>
               <div className="chips">
-                {(['conocidos', 'tienda_online', 'mayorista'] as Canal[]).map((c) => (
+                {CANALES.map((c) => (
                   <button key={c} type="button" className={`chip${e.d.canal === c ? ' elegido' : ''}`} aria-pressed={e.d.canal === c} onClick={() => cambiar('canal', c)}>
-                    {EMOJI_CANAL[c]} {NOMBRES_CANAL[c]}
+                    {e.d.canal === c ? '✓' : EMOJI_CANAL[c]} {NOMBRES_CANAL[c]}
                   </button>
                 ))}
               </div>
-              <span className="ayuda">Meta del plan: de lo minorista, 1/3 a conocidos y 2/3 a desconocidos por la tienda online.</span>
+              <span className="ayuda">Conocidos, tienda online y feria son minoristas. Meta del plan: 2/3 de lo minorista por la tienda online.</span>
             </fieldset>
             {e.d.canal === 'mayorista' && (
               <label className="campo"><span>Cliente</span>

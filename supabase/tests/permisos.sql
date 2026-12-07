@@ -79,8 +79,8 @@ begin
   exception when others then r := r || ('OK    06 líder no crea objetivos en área ajena: ' || sqlerrm); end;
 
   begin
-    insert into public.ventas (monto, canal) values (15000, 'conocidos');
-    r := r || 'OK    07 persona habilitada carga una venta'::text;
+    insert into public.ventas (monto, canal) values (15000, 'conocidos'), (9000, 'feria');
+    r := r || 'OK    07 persona habilitada carga ventas (también de feria)'::text;
   exception when others then r := r || ('FALLA 07 ' || sqlerrm); end;
 
   select id into i_hoy from public.task_instances where template_id = t1 and fecha = privado.hoy();
